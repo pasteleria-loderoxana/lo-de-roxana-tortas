@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -107,70 +106,79 @@
     .container {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 24px 16px;
+      padding: 20px 16px;
     }
 
-    .schedule-card {
+    .info-banner {
       background: var(--bg-card);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 32px;
-      box-shadow: 0 6px 20px rgba(90, 70, 59, 0.05);
-    }
-
-    .schedule-card h2 {
-      font-size: 1.65rem;
-      color: var(--espresso);
-      margin-bottom: 4px;
-    }
-
-    .schedule-hint {
-      font-size: 0.85rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.86rem;
       color: var(--text-muted);
-      margin-bottom: 16px;
     }
 
-    .schedule-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+    .info-banner strong {
+      color: var(--espresso);
+    }
+
+    .field {
+      margin-bottom: 12px;
     }
 
     .field label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--espresso);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
+    }
+
+    .field label .req {
+      color: var(--berry-accent);
     }
 
     .field input, .field select, .field textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 12px;
-      border: 1px solid var(--border-soft);
+      border: 1.5px solid var(--border-soft);
       background: #FFFFFF;
       color: var(--text-dark);
       font-family: inherit;
       font-size: 0.92rem;
+      transition: border-color 0.2s;
+    }
+
+    .field input.field-error, .shift-group.field-error {
+      border-color: var(--berry-accent);
+      background: #FFF6F5;
     }
 
     .shift-group {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
+      padding: 4px;
+      border-radius: 14px;
+      border: 1.5px solid transparent;
     }
 
     .shift-option {
-      border: 1px solid var(--border-soft);
+      border: 1.5px solid var(--border-soft);
       background: #FFFFFF;
       border-radius: 12px;
-      padding: 9px 10px;
+      padding: 10px 8px;
       text-align: center;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 600;
       color: var(--mocha);
       cursor: pointer;
@@ -183,10 +191,60 @@
       border-color: var(--mocha);
     }
 
+    .checkout-step-box {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 16px;
+    }
+
+    .checkout-step-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .checkout-step-badge {
+      font-size: 0.7rem;
+      background: var(--berry-accent);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .checkout-step-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .validation-msg {
+      display: none;
+      color: var(--berry-accent);
+      background: #FFF3F2;
+      border: 1px solid #F1C5C2;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .validation-msg.visible {
+      display: block;
+    }
+
     .section-title {
       font-size: 2rem;
       color: var(--espresso);
-      margin: 28px 0 14px;
+      margin: 26px 0 14px;
       padding-bottom: 6px;
       border-bottom: 1px solid var(--border-soft);
       display: flex;
@@ -441,7 +499,7 @@
       border-radius: 22px;
       width: 100%;
       max-width: 520px;
-      max-height: 88vh;
+      max-height: 90vh;
       overflow-y: auto;
       padding: 22px;
       border: 1px solid var(--border-soft);
@@ -495,7 +553,7 @@
 
     .wa-btn {
       width: 100%;
-      margin-top: 16px;
+      margin-top: 14px;
       background: #1F7A4C;
       color: #fff;
       border: none;
@@ -520,27 +578,10 @@
   <nav class="cat-nav" id="catNav"></nav>
 
   <main class="container">
-    <section class="schedule-card">
-      <h2>Programá tu entrega o retiro</h2>
-      <p class="schedule-hint">Los pedidos requieren al menos <strong>24 horas de anticipación</strong>. Turno Mañana: <strong>11 a 13 hs</strong> · Turno Tarde: <strong>15 a 20 hs</strong>.</p>
-      <div class="schedule-grid">
-        <div class="field">
-          <label for="deliveryDate">Fecha de entrega (mín. 24 hs)</label>
-          <input type="date" id="deliveryDate" />
-        </div>
-        <div class="field">
-          <label>Turno preferido</label>
-          <div class="shift-group" id="shiftGroup">
-            <button type="button" class="shift-option selected" data-shift="Turno Mañana (11 a 13 hs)">☀️ Mañana (11 a 13 hs)</button>
-            <button type="button" class="shift-option" data-shift="Turno Tarde (15 a 20 hs)">🌤️ Tarde (15 a 20 hs)</button>
-          </div>
-        </div>
-        <div class="field">
-          <label for="customerName">Tu nombre</label>
-          <input type="text" id="customerName" placeholder="Ej. Juliana" />
-        </div>
-      </div>
-    </section>
+    <div class="info-banner">
+      <span>📅 Pedidos con <strong>mínimo 24 hs de anticipación</strong>.</span>
+      <span>🕐 Turnos: <strong>11 a 13 hs</strong> o <strong>15 a 20 hs</strong> (se eligen al finalizar).</span>
+    </div>
 
     <div id="menuSections"></div>
   </main>
@@ -548,9 +589,9 @@
   <div class="cart-bar">
     <div class="cart-summary">
       <strong id="cartCountText">0 productos en tu pedido</strong>
-      <span id="cartSchedulePreview">Elegí fecha y turno arriba</span>
+      <span id="cartSchedulePreview">Tocá "Continuar pedido" para elegir fecha y turno</span>
     </div>
-    <button class="cart-open-btn" onclick="openCart()">Ver pedido · <span id="cartTotalText">$0</span></button>
+    <button class="cart-open-btn" onclick="openCart()">Continuar pedido · <span id="cartTotalText">$0</span></button>
   </div>
 
   <div class="modal-backdrop" id="cartModal">
@@ -559,11 +600,42 @@
         <h3>Tu Pedido</h3>
         <button class="close-btn" onclick="closeCart()">✕</button>
       </div>
+
       <div id="cartItemsList"></div>
-      <div class="field" style="margin-top: 14px;">
-        <label for="orderNotes">Aclaraciones / Retiro o Envío</label>
+
+      <div class="checkout-step-box">
+        <div class="checkout-step-title">
+          <span>Datos de entrega / retiro</span>
+          <span class="checkout-step-badge">Obligatorio</span>
+        </div>
+        <p class="checkout-step-sub">Completá estos 3 datos (mínimo 24 hs de anticipación) para habilitar el envío por WhatsApp.</p>
+
+        <div class="field">
+          <label for="customerName">Tu nombre <span class="req">*</span></label>
+          <input type="text" id="customerName" placeholder="Escribí tu nombre..." />
+        </div>
+
+        <div class="field">
+          <label for="deliveryDate">Fecha de entrega o retiro <span class="req">*</span></label>
+          <input type="date" id="deliveryDate" />
+        </div>
+
+        <div class="field" style="margin-bottom: 0;">
+          <label>Horario / Turno preferido <span class="req">*</span></label>
+          <div class="shift-group" id="shiftGroup">
+            <button type="button" class="shift-option" data-shift="Turno Mañana (11 a 13 hs)">☀️ Mañana (11 a 13 hs)</button>
+            <button type="button" class="shift-option" data-shift="Turno Tarde (15 a 20 hs)">🌤️ Tarde (15 a 20 hs)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top: 12px;">
+        <label for="orderNotes">Aclaraciones / Retiro o Envío (opcional)</label>
         <textarea id="orderNotes" rows="2" placeholder="Ej. Sin nueces en el brownie, paso a retirar..."></textarea>
       </div>
+
+      <div class="validation-msg" id="validationMsg"></div>
+
       <div style="display:flex; justify-content:space-between; font-weight:700; font-size:1.05rem; margin-top:14px; color:var(--espresso);">
         <span>Total estimado:</span>
         <span id="modalTotal">$0</span>
@@ -610,7 +682,7 @@
           { id: "torta-brownie", name: "Torta Brownie", price: 48000, desc: "Base de brownie con/sin nueces, dulce de leche y crema batida o merengue.", img: "img/torta-brownie.jpg" },
           { id: "strudel", name: "Strudel", price: 28000, desc: "Fina masa dulce, relleno de manzanas, canela, nueces y pasas de uva.", img: "img/strudel.jpg" },
           { id: "stollen", name: "Stollen", price: 40000, desc: "Pan dulce estilo alemán.", img: "img/stollen.jpg" },
-          { id: "torta-arena-limon", name: "Torta Arena de Limón", price: 10000, desc: "Torta suave y esponjosa con cobertura de frosting de limón.", img: "img/torta-arena-limon.jpg" },
+          { id: "torta-arena-limon", name: "Torta Arena de Limón", price: 15000, desc: "Torta suave y esponjosa con cobertura de frosting de limón.", img: "img/torta-arena-limon.jpg" },
           { id: "brownie-frutos-rojos", name: "Torta Brownie con Frutos Rojos", price: 50000, desc: "Base de brownie con/sin nueces, dulce de leche y crema con corazón de frutos rojos.", img: "img/brownie-frutos-rojos.jpg" },
           { id: "chocotorta", name: "Torta Chocotorta", price: 55000, desc: "Galletitas de chocolate mojadas en café, con clásica crema de queso crema y dulce de leche.", img: "img/chocotorta.jpg" },
           { id: "torta-frutilla", name: "Torta de Frutilla", price: 42000, desc: "Base de masa sablé rellena con crema pastelera, frutillas y crema batida.", img: "img/torta-frutilla.jpg" }
@@ -631,11 +703,11 @@
       {
         category: "Cookies ($4.000)",
         items: [
-          { id: "cookie-nutella", name: "Cookie de Nutella", price: 4000, isNew: true, desc: "Cookie artesanal con relleno y corazón de Nutella.", img: "img/cookie-nutella.jpg" },
-          { id: "cookie-pistacho", name: "Cookie de Pistacho", price: 4000, isNew: true, desc: "Cookie suave con sabor y toque de pistacho.", img: "img/cookie-pistacho.jpg" },
-          { id: "cookie-red-velvet", name: "Cookie Red Velvet", price: 4000, isNew: true, desc: "Clásica masa red velvet suave y tentadora.", img: "img/cookie-red-velvet.jpg" },
-          { id: "cookie-chips", name: "Cookie con Chips", price: 4000, isNew: true, desc: "Masa tierna cargada de chips de chocolate.", img: "img/cookie-chips.jpg" },
-          { id: "cookie-chips-nueces", name: "Cookie con Chips y Nueces", price: 4000, isNew: true, desc: "Combinación de chips de chocolate y nueces crocantes.", img: "img/cookie-chips-nueces.jpg" }
+          { id: "cookie-nutella", name: "Cookie de Nutella", price: 4000, desc: "Cookie artesanal con relleno y corazón de Nutella.", img: "img/cookie-nutella.jpg" },
+          { id: "cookie-pistacho", name: "Cookie de Pistacho", price: 4000, desc: "Cookie suave con sabor y toque de pistacho.", img: "img/cookie-pistacho.jpg" },
+          { id: "cookie-red-velvet", name: "Cookie Red Velvet", price: 4000, desc: "Clásica masa red velvet suave y tentadora.", img: "img/cookie-red-velvet.jpg" },
+          { id: "cookie-chips", name: "Cookie con Chips", price: 4000, desc: "Masa tierna cargada de chips de chocolate.", img: "img/cookie-chips.jpg" },
+          { id: "cookie-chips-nueces", name: "Cookie con Chips y Nueces", price: 4000, desc: "Combinación de chips de chocolate y nueces crocantes.", img: "img/cookie-chips-nueces.jpg" }
         ]
       },
       {
@@ -674,7 +746,7 @@
         items: [
           { id: "box-1", name: "BOX 1", price: 33000, desc: "Mini Lemon Pie, 1/2 docena alfajorcitos Nube, 2 scones rellenos de JyQ, 1/4 galletitas de queso y jugo naranja.", img: "img/box-1.jpg" },
           { id: "box-2", name: "BOX 2", price: 25000, desc: "Mini Brownie de frutos rojos, 1/2 docena alfajorcitos Nube y scones rellenos de JyQ.", img: "img/box-2.jpg" },
-          { id: "box-3", name: "BOX 3", price: 15000, desc: "Surtido de alfajores: 5 de Maizena, 5 de Nube y 2 de Pistacho.", img: "img/box-3.jpg" },
+          { id: "box-3", name: "BOX 3", price: 17000, desc: "Surtido de alfajores: 5 de Maizena, 5 de Nube y 2 de Pistacho.", img: "img/box-3.jpg" },
           { id: "box-4", name: "BOX 4", price: 35000, desc: "Mini Cheesecake, cuadrado de Brownie, cuadrado de Limón, 2 alfajorcitos Nuez, alfajor Nutella, alfajor Pistacho, 4 sanguchitos de miga y jugo de naranja.", img: "img/box-4.jpg" },
           { id: "box-5", name: "BOX 5 ALFAJORCITOS", price: 22000, desc: "Surtido de alfajorcitos: 4 de nuez, 4 de maizena, 4 de nube y 4 de pistacho.", img: "img/box-5.jpg" }
         ]
@@ -682,7 +754,7 @@
     ];
 
     let cart = [];
-    let selectedShift = "Turno Mañana (11 a 13 hs)";
+    let selectedShift = "";
     const selectedFlavorsByItem = {};
 
     function formatARS(num) {
@@ -698,19 +770,47 @@
       const minDateStr = `${yyyy}-${mm}-${dd}`;
       const input = document.getElementById("deliveryDate");
       input.min = minDateStr;
-      input.value = minDateStr;
+      input.value = "";
       updateSchedulePreview();
+    }
+
+    function clearFieldErrors() {
+      document.getElementById("customerName").classList.remove("field-error");
+      document.getElementById("deliveryDate").classList.remove("field-error");
+      document.getElementById("shiftGroup").classList.remove("field-error");
+      const msgEl = document.getElementById("validationMsg");
+      msgEl.classList.remove("visible");
+      msgEl.textContent = "";
+    }
+
+    function showValidationError(message) {
+      const msgEl = document.getElementById("validationMsg");
+      msgEl.textContent = message;
+      msgEl.classList.add("visible");
     }
 
     function updateSchedulePreview() {
       const dateVal = document.getElementById("deliveryDate").value;
-      document.getElementById("cartSchedulePreview").textContent =
-        dateVal ? `Entrega: ${dateVal} · ${selectedShift}` : "Elegí fecha y turno arriba";
+      const preview = document.getElementById("cartSchedulePreview");
+      if (dateVal && selectedShift) {
+        preview.textContent = `Entrega: ${dateVal} · ${selectedShift}`;
+      } else if (dateVal) {
+        preview.textContent = `Fecha: ${dateVal} · Falta elegir turno`;
+      } else {
+        preview.textContent = "Tocá \"Continuar pedido\" para elegir fecha y turno";
+      }
     }
 
+    document.getElementById("customerName").addEventListener("input", () => {
+      document.getElementById("customerName").classList.remove("field-error");
+      document.getElementById("validationMsg").classList.remove("visible");
+    });
+
     document.getElementById("deliveryDate").addEventListener("change", (e) => {
-      if (e.target.value < e.target.min) {
-        alert("Recordá que los pedidos son con un mínimo de 24 horas de anticipación.");
+      e.target.classList.remove("field-error");
+      document.getElementById("validationMsg").classList.remove("visible");
+      if (e.target.value && e.target.value < e.target.min) {
+        showValidationError("Recordá que los pedidos requieren al menos 24 horas de anticipación.");
         e.target.value = e.target.min;
       }
       updateSchedulePreview();
@@ -721,6 +821,8 @@
         document.querySelectorAll(".shift-option").forEach((b) => b.classList.remove("selected"));
         btn.classList.add("selected");
         selectedShift = btn.dataset.shift;
+        document.getElementById("shiftGroup").classList.remove("field-error");
+        document.getElementById("validationMsg").classList.remove("visible");
         updateSchedulePreview();
       });
     });
@@ -922,6 +1024,7 @@
     }
 
     function openCart() {
+      clearFieldErrors();
       renderCartModal();
       document.getElementById("cartModal").classList.add("open");
     }
@@ -956,18 +1059,46 @@
     }
 
     function sendToWhatsApp() {
+      clearFieldErrors();
+
       if (cart.length === 0) {
-        alert("Agregá al menos un producto antes de enviar el pedido.");
-        return;
-      }
-      const dateVal = document.getElementById("deliveryDate").value;
-      const minDate = document.getElementById("deliveryDate").min;
-      if (!dateVal || dateVal < minDate) {
-        alert("Seleccioná una fecha válida con al menos 24 horas de anticipación.");
+        showValidationError("Agregá al menos un producto al pedido antes de enviarlo.");
         return;
       }
 
-      const nameVal = document.getElementById("customerName").value.trim() || "Cliente";
+      const nameInput = document.getElementById("customerName");
+      const dateInput = document.getElementById("deliveryDate");
+      const shiftGroup = document.getElementById("shiftGroup");
+
+      const nameVal = nameInput.value.trim();
+      const dateVal = dateInput.value;
+      const minDate = dateInput.min;
+
+      const missing = [];
+      if (!nameVal) {
+        nameInput.classList.add("field-error");
+        missing.push("tu nombre");
+      }
+      if (!dateVal) {
+        dateInput.classList.add("field-error");
+        missing.push("la fecha de entrega");
+      }
+      if (!selectedShift) {
+        shiftGroup.classList.add("field-error");
+        missing.push("el horario/turno");
+      }
+
+      if (missing.length > 0) {
+        showValidationError(`Por favor completá ${missing.join(", ")} para continuar.`);
+        return;
+      }
+
+      if (dateVal < minDate) {
+        dateInput.classList.add("field-error");
+        showValidationError("La fecha debe tener al menos 24 horas de anticipación.");
+        return;
+      }
+
       const notesVal = document.getElementById("orderNotes").value.trim();
 
       let lines = [

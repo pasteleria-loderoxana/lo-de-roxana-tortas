@@ -192,30 +192,42 @@
     }
 
     .delivery-options {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
       padding: 4px;
       border-radius: 14px;
       border: 1.5px solid transparent;
     }
 
+    @media (max-width: 480px) {
+      .delivery-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .delivery-option-btn {
       width: 100%;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
       padding: 10px 12px;
       border-radius: 12px;
       border: 1.5px solid var(--border-soft);
       background: #FFFFFF;
       color: var(--text-dark);
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-size: 0.83rem;
+      font-weight: 700;
       cursor: pointer;
       text-align: left;
       transition: all 0.2s;
+    }
+
+    .delivery-option-btn .delivery-sub {
+      font-weight: 500;
+      font-size: 0.75rem;
+      color: var(--text-muted);
     }
 
     .delivery-option-btn.selected {
@@ -224,10 +236,18 @@
       border-color: var(--mocha);
     }
 
-    .delivery-price-tag {
-      font-weight: 700;
-      white-space: nowrap;
-      font-size: 0.82rem;
+    .delivery-option-btn.selected .delivery-sub {
+      color: #F3ECE2;
+    }
+
+    .delivery-note-box {
+      background: #FAF6F0;
+      border: 1px dashed var(--border-soft);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 8px;
     }
 
     .checkout-step-box {
@@ -642,7 +662,7 @@
   <main class="container">
     <div class="info-banner">
       <span>📅 Pedidos con <strong>mínimo 24 hs de anticipación</strong>.</span>
-      <span>🏠 Retiro en <strong>Berazategui centro</strong> · Envío sin cargo hasta 15 cuadras · <strong>+$2.500</strong> a partir de 15 cuadras.</span>
+      <span>🏠 Retiro en <strong>Berazategui centro</strong> · Envío hasta 15 cuadras <strong>sin cargo</strong> · Desde 15 cuadras <strong>$2.500</strong> (se confirma por WhatsApp según dirección).</span>
     </div>
 
     <div id="menuSections"></div>
@@ -693,24 +713,23 @@
         <div class="field" style="margin-bottom: 0;">
           <label>Entrega o Retiro <span class="req">*</span></label>
           <div class="delivery-options" id="deliveryOptions">
-            <button type="button" class="delivery-option-btn" data-delivery="Retiro — Berazategui centro" data-fee="0" data-needs-address="false">
+            <button type="button" class="delivery-option-btn" data-delivery="Retiro — Berazategui centro" data-needs-address="false">
               <span>🏠 Retiro — Berazategui centro</span>
-              <span class="delivery-price-tag">$0</span>
+              <span class="delivery-sub">Sin cargo ($0)</span>
             </button>
-            <button type="button" class="delivery-option-btn" data-delivery="Envío (hasta 15 cuadras)" data-fee="0" data-needs-address="true">
-              <span>🚲 Envío — Hasta 15 cuadras</span>
-              <span class="delivery-price-tag">$0</span>
+            <button type="button" class="delivery-option-btn" data-delivery="Envío a domicilio (a confirmar según dirección)" data-needs-address="true">
+              <span>🛵 Envío a domicilio</span>
+              <span class="delivery-sub">Hasta 15 cuadras $0 · +15 cuadras $2.500</span>
             </button>
-            <button type="button" class="delivery-option-btn" data-delivery="Envío (+15 cuadras)" data-fee="2500" data-needs-address="true">
-              <span>🛵 Envío — A partir de 15 cuadras</span>
-              <span class="delivery-price-tag">+$2.500</span>
-            </button>
+          </div>
+          <div class="delivery-note-box">
+            Al enviar por WhatsApp revisamos tu dirección para confirmar si está dentro de las 15 cuadras (sin cargo) o si aplica el envío de <strong>$2.500</strong>.
           </div>
         </div>
 
         <div class="field" id="addressField" style="display: none; margin-top: 12px; margin-bottom: 0;">
-          <label for="customerAddress">Dirección y altura <span class="req">*</span></label>
-          <input type="text" id="customerAddress" placeholder="Ej. Av. Mitre 1234, depto/piso..." />
+          <label for="customerAddress">Dirección, altura y entre calles <span class="req">*</span></label>
+          <input type="text" id="customerAddress" placeholder="Ej. Calle 148 N° 1234 e/ 14 y 15, Berazategui..." />
         </div>
       </div>
 
@@ -728,7 +747,7 @@
         </div>
         <div class="summary-row">
           <span>Envío:</span>
-          <span id="modalShipping">$0</span>
+          <span id="modalShipping">A confirmar</span>
         </div>
         <div class="summary-total">
           <span>Total estimado:</span>
@@ -741,7 +760,6 @@
 
   <script>
     const WHATSAPP_NUMBER = "5491155040475";
-    const SHIPPING_FEE_OVER_15 = 2500;
 
     const MENU = [
       {
@@ -894,12 +912,8 @@
       return cart.reduce((acc, item) => acc + ((item.unitPrice || 0) * item.qty), 0);
     }
 
-    function getShippingFee() {
-      return selectedDelivery ? Number(selectedDelivery.fee || 0) : 0;
-    }
-
     function getCartTotal() {
-      return getProductsSubtotal() + getShippingFee();
+      return getProductsSubtotal();
     }
 
     function updateSchedulePreview() {
@@ -909,7 +923,7 @@
       if (dateVal) parts.push(`Fecha: ${dateVal}`);
       if (selectedShift) parts.push(selectedShift);
       if (selectedDelivery) {
-        parts.push(selectedDelivery.fee > 0 ? `${selectedDelivery.label} (+${formatARS(selectedDelivery.fee)})` : selectedDelivery.label);
+        parts.push(selectedDelivery.needsAddress ? "Envío (a confirmar por dir.)" : selectedDelivery.label);
       }
       preview.textContent = parts.length > 0 ? parts.join(" · ") : 'Tocá "Continuar pedido" para elegir fecha y turno';
     }
@@ -952,7 +966,6 @@
         const needsAddress = btn.dataset.needsAddress === "true";
         selectedDelivery = {
           label: btn.dataset.delivery,
-          fee: Number(btn.dataset.fee || 0),
           needsAddress
         };
         document.getElementById("addressField").style.display = needsAddress ? "block" : "none";
@@ -1152,14 +1165,14 @@
     function updateTotalsUI() {
       const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
       const subtotal = getProductsSubtotal();
-      const shipping = getShippingFee();
       const total = getCartTotal();
 
       document.getElementById("cartCountText").textContent =
         `${totalQty} ${totalQty === 1 ? "producto" : "productos"} en tu pedido`;
       document.getElementById("cartTotalText").textContent = formatARS(total);
       document.getElementById("modalSubtotal").textContent = formatARS(subtotal);
-      document.getElementById("modalShipping").textContent = shipping > 0 ? `+${formatARS(shipping)}` : "$0";
+      document.getElementById("modalShipping").textContent =
+        !selectedDelivery ? "A elegir" : (selectedDelivery.needsAddress ? "A confirmar por dir." : "$0");
       document.getElementById("modalTotal").textContent = formatARS(total);
     }
 
@@ -1235,7 +1248,7 @@
         missing.push("la opción de entrega o retiro");
       } else if (selectedDelivery.needsAddress && !addressVal) {
         addressInput.classList.add("field-error");
-        missing.push("la dirección y altura");
+        missing.push("la dirección, altura y entre calles");
       }
 
       if (missing.length > 0) {
@@ -1250,18 +1263,18 @@
       }
 
       const notesVal = document.getElementById("orderNotes").value.trim();
-      const shippingFee = getShippingFee();
 
       let lines = [
         `Hola Pastelería Lo de Roxana! Quiero hacer un pedido:`,
         `• Nombre: ${nameVal}`,
         `• Fecha: ${dateVal}`,
         `• Turno: ${selectedShift}`,
-        `• Modalidad: ${selectedDelivery.label} (${shippingFee > 0 ? formatARS(shippingFee) : "$0"})`
+        `• Modalidad: ${selectedDelivery.label}`
       ];
 
       if (selectedDelivery.needsAddress && addressVal) {
         lines.push(`• Dirección: ${addressVal}`);
+        lines.push(`• Costo envío: a confirmar según dirección (hasta 15 cuadras $0 / +15 cuadras $2.500)`);
       }
 
       lines.push(``, `Detalle:`);
@@ -1271,12 +1284,10 @@
         lines.push(`- ${item.qty}x ${item.name} (${priceStr})`);
       });
 
-      lines.push(
-        ``,
-        `Subtotal productos: ${formatARS(getProductsSubtotal())}`,
-        `Envío: ${shippingFee > 0 ? formatARS(shippingFee) : "$0"}`,
-        `Total estimado: ${formatARS(getCartTotal())}`
-      );
+      lines.push(``, `Subtotal productos: ${formatARS(getCartTotal())}`);
+      if (selectedDelivery.needsAddress) {
+        lines.push(`Envío: a confirmar por WhatsApp`);
+      }
       if (notesVal) lines.push(`Notas: ${notesVal}`);
 
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;

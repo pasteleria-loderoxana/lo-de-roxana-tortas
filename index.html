@@ -158,7 +158,7 @@
       transition: border-color 0.2s;
     }
 
-    .field input.field-error, .shift-group.field-error {
+    .field input.field-error, .shift-group.field-error, .delivery-options.field-error {
       border-color: var(--berry-accent);
       background: #FFF6F5;
     }
@@ -189,6 +189,45 @@
       background: var(--mocha);
       color: #FFFFFF;
       border-color: var(--mocha);
+    }
+
+    .delivery-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 4px;
+      border-radius: 14px;
+      border: 1.5px solid transparent;
+    }
+
+    .delivery-option-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--text-dark);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .delivery-option-btn.selected {
+      background: var(--mocha);
+      color: #FFFFFF;
+      border-color: var(--mocha);
+    }
+
+    .delivery-price-tag {
+      font-weight: 700;
+      white-space: nowrap;
+      font-size: 0.82rem;
     }
 
     .checkout-step-box {
@@ -223,6 +262,29 @@
       font-size: 0.78rem;
       color: var(--text-muted);
       margin-bottom: 12px;
+    }
+
+    .summary-breakdown {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-top: 8px;
+      color: var(--espresso);
     }
 
     .validation-msg {
@@ -580,7 +642,7 @@
   <main class="container">
     <div class="info-banner">
       <span>📅 Pedidos con <strong>mínimo 24 hs de anticipación</strong>.</span>
-      <span>🕐 Turnos: <strong>11 a 13 hs</strong> o <strong>15 a 20 hs</strong> (se eligen al finalizar).</span>
+      <span>🏠 Retiro en <strong>Berazategui centro</strong> · Envío sin cargo hasta 15 cuadras · <strong>+$2.500</strong> a partir de 15 cuadras.</span>
     </div>
 
     <div id="menuSections"></div>
@@ -608,7 +670,7 @@
           <span>Datos de entrega / retiro</span>
           <span class="checkout-step-badge">Obligatorio</span>
         </div>
-        <p class="checkout-step-sub">Completá estos 3 datos (mínimo 24 hs de anticipación) para habilitar el envío por WhatsApp.</p>
+        <p class="checkout-step-sub">Completá estos datos (mínimo 24 hs de anticipación) para habilitar el envío por WhatsApp.</p>
 
         <div class="field">
           <label for="customerName">Tu nombre <span class="req">*</span></label>
@@ -620,25 +682,58 @@
           <input type="date" id="deliveryDate" />
         </div>
 
-        <div class="field" style="margin-bottom: 0;">
+        <div class="field">
           <label>Horario / Turno preferido <span class="req">*</span></label>
           <div class="shift-group" id="shiftGroup">
             <button type="button" class="shift-option" data-shift="Turno Mañana (11 a 13 hs)">☀️ Mañana (11 a 13 hs)</button>
             <button type="button" class="shift-option" data-shift="Turno Tarde (15 a 20 hs)">🌤️ Tarde (15 a 20 hs)</button>
           </div>
         </div>
+
+        <div class="field" style="margin-bottom: 0;">
+          <label>Entrega o Retiro <span class="req">*</span></label>
+          <div class="delivery-options" id="deliveryOptions">
+            <button type="button" class="delivery-option-btn" data-delivery="Retiro — Berazategui centro" data-fee="0" data-needs-address="false">
+              <span>🏠 Retiro — Berazategui centro</span>
+              <span class="delivery-price-tag">$0</span>
+            </button>
+            <button type="button" class="delivery-option-btn" data-delivery="Envío (hasta 15 cuadras)" data-fee="0" data-needs-address="true">
+              <span>🚲 Envío — Hasta 15 cuadras</span>
+              <span class="delivery-price-tag">$0</span>
+            </button>
+            <button type="button" class="delivery-option-btn" data-delivery="Envío (+15 cuadras)" data-fee="2500" data-needs-address="true">
+              <span>🛵 Envío — A partir de 15 cuadras</span>
+              <span class="delivery-price-tag">+$2.500</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field" id="addressField" style="display: none; margin-top: 12px; margin-bottom: 0;">
+          <label for="customerAddress">Dirección y altura <span class="req">*</span></label>
+          <input type="text" id="customerAddress" placeholder="Ej. Av. Mitre 1234, depto/piso..." />
+        </div>
       </div>
 
       <div class="field" style="margin-top: 12px;">
-        <label for="orderNotes">Aclaraciones / Retiro o Envío (opcional)</label>
-        <textarea id="orderNotes" rows="2" placeholder="Ej. Sin nueces en el brownie, paso a retirar..."></textarea>
+        <label for="orderNotes">Aclaraciones (opcional)</label>
+        <textarea id="orderNotes" rows="2" placeholder="Ej. Sin nueces en el brownie, timbre..."></textarea>
       </div>
 
       <div class="validation-msg" id="validationMsg"></div>
 
-      <div style="display:flex; justify-content:space-between; font-weight:700; font-size:1.05rem; margin-top:14px; color:var(--espresso);">
-        <span>Total estimado:</span>
-        <span id="modalTotal">$0</span>
+      <div class="summary-breakdown">
+        <div class="summary-row">
+          <span>Subtotal productos:</span>
+          <span id="modalSubtotal">$0</span>
+        </div>
+        <div class="summary-row">
+          <span>Envío:</span>
+          <span id="modalShipping">$0</span>
+        </div>
+        <div class="summary-total">
+          <span>Total estimado:</span>
+          <span id="modalTotal">$0</span>
+        </div>
       </div>
       <button class="wa-btn" onclick="sendToWhatsApp()">Enviar pedido por WhatsApp</button>
     </div>
@@ -646,6 +741,7 @@
 
   <script>
     const WHATSAPP_NUMBER = "5491155040475";
+    const SHIPPING_FEE_OVER_15 = 2500;
 
     const MENU = [
       {
@@ -757,6 +853,7 @@
 
     let cart = [];
     let selectedShift = "";
+    let selectedDelivery = null;
     const selectedFlavorsByItem = {};
 
     function formatARS(num) {
@@ -780,6 +877,8 @@
       document.getElementById("customerName").classList.remove("field-error");
       document.getElementById("deliveryDate").classList.remove("field-error");
       document.getElementById("shiftGroup").classList.remove("field-error");
+      document.getElementById("deliveryOptions").classList.remove("field-error");
+      document.getElementById("customerAddress").classList.remove("field-error");
       const msgEl = document.getElementById("validationMsg");
       msgEl.classList.remove("visible");
       msgEl.textContent = "";
@@ -791,20 +890,37 @@
       msgEl.classList.add("visible");
     }
 
+    function getProductsSubtotal() {
+      return cart.reduce((acc, item) => acc + ((item.unitPrice || 0) * item.qty), 0);
+    }
+
+    function getShippingFee() {
+      return selectedDelivery ? Number(selectedDelivery.fee || 0) : 0;
+    }
+
+    function getCartTotal() {
+      return getProductsSubtotal() + getShippingFee();
+    }
+
     function updateSchedulePreview() {
       const dateVal = document.getElementById("deliveryDate").value;
       const preview = document.getElementById("cartSchedulePreview");
-      if (dateVal && selectedShift) {
-        preview.textContent = `Entrega: ${dateVal} · ${selectedShift}`;
-      } else if (dateVal) {
-        preview.textContent = `Fecha: ${dateVal} · Falta elegir turno`;
-      } else {
-        preview.textContent = "Tocá \"Continuar pedido\" para elegir fecha y turno";
+      const parts = [];
+      if (dateVal) parts.push(`Fecha: ${dateVal}`);
+      if (selectedShift) parts.push(selectedShift);
+      if (selectedDelivery) {
+        parts.push(selectedDelivery.fee > 0 ? `${selectedDelivery.label} (+${formatARS(selectedDelivery.fee)})` : selectedDelivery.label);
       }
+      preview.textContent = parts.length > 0 ? parts.join(" · ") : 'Tocá "Continuar pedido" para elegir fecha y turno';
     }
 
     document.getElementById("customerName").addEventListener("input", () => {
       document.getElementById("customerName").classList.remove("field-error");
+      document.getElementById("validationMsg").classList.remove("visible");
+    });
+
+    document.getElementById("customerAddress").addEventListener("input", () => {
+      document.getElementById("customerAddress").classList.remove("field-error");
       document.getElementById("validationMsg").classList.remove("visible");
     });
 
@@ -825,6 +941,25 @@
         selectedShift = btn.dataset.shift;
         document.getElementById("shiftGroup").classList.remove("field-error");
         document.getElementById("validationMsg").classList.remove("visible");
+        updateSchedulePreview();
+      });
+    });
+
+    document.querySelectorAll(".delivery-option-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".delivery-option-btn").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        const needsAddress = btn.dataset.needsAddress === "true";
+        selectedDelivery = {
+          label: btn.dataset.delivery,
+          fee: Number(btn.dataset.fee || 0),
+          needsAddress
+        };
+        document.getElementById("addressField").style.display = needsAddress ? "block" : "none";
+        document.getElementById("deliveryOptions").classList.remove("field-error");
+        document.getElementById("customerAddress").classList.remove("field-error");
+        document.getElementById("validationMsg").classList.remove("visible");
+        updateTotalsUI();
         updateSchedulePreview();
       });
     });
@@ -1002,7 +1137,7 @@
       } else {
         cart.push({ key, name: displayName, unitPrice, qty: 1 });
       }
-      renderCartBar();
+      updateTotalsUI();
     }
 
     function changeQty(key, delta) {
@@ -1010,24 +1145,28 @@
       if (idx === -1) return;
       cart[idx].qty += delta;
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      renderCartBar();
+      updateTotalsUI();
       renderCartModal();
     }
 
-    function getCartTotal() {
-      return cart.reduce((acc, item) => acc + ((item.unitPrice || 0) * item.qty), 0);
-    }
-
-    function renderCartBar() {
+    function updateTotalsUI() {
       const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      const subtotal = getProductsSubtotal();
+      const shipping = getShippingFee();
+      const total = getCartTotal();
+
       document.getElementById("cartCountText").textContent =
         `${totalQty} ${totalQty === 1 ? "producto" : "productos"} en tu pedido`;
-      document.getElementById("cartTotalText").textContent = formatARS(getCartTotal());
+      document.getElementById("cartTotalText").textContent = formatARS(total);
+      document.getElementById("modalSubtotal").textContent = formatARS(subtotal);
+      document.getElementById("modalShipping").textContent = shipping > 0 ? `+${formatARS(shipping)}` : "$0";
+      document.getElementById("modalTotal").textContent = formatARS(total);
     }
 
     function openCart() {
       clearFieldErrors();
       renderCartModal();
+      updateTotalsUI();
       document.getElementById("cartModal").classList.add("open");
     }
 
@@ -1057,7 +1196,6 @@
           `;
         }).join("");
       }
-      document.getElementById("modalTotal").textContent = formatARS(getCartTotal());
     }
 
     function sendToWhatsApp() {
@@ -1071,10 +1209,13 @@
       const nameInput = document.getElementById("customerName");
       const dateInput = document.getElementById("deliveryDate");
       const shiftGroup = document.getElementById("shiftGroup");
+      const deliveryOptions = document.getElementById("deliveryOptions");
+      const addressInput = document.getElementById("customerAddress");
 
       const nameVal = nameInput.value.trim();
       const dateVal = dateInput.value;
       const minDate = dateInput.min;
+      const addressVal = addressInput.value.trim();
 
       const missing = [];
       if (!nameVal) {
@@ -1089,6 +1230,13 @@
         shiftGroup.classList.add("field-error");
         missing.push("el horario/turno");
       }
+      if (!selectedDelivery) {
+        deliveryOptions.classList.add("field-error");
+        missing.push("la opción de entrega o retiro");
+      } else if (selectedDelivery.needsAddress && !addressVal) {
+        addressInput.classList.add("field-error");
+        missing.push("la dirección y altura");
+      }
 
       if (missing.length > 0) {
         showValidationError(`Por favor completá ${missing.join(", ")} para continuar.`);
@@ -1102,22 +1250,33 @@
       }
 
       const notesVal = document.getElementById("orderNotes").value.trim();
+      const shippingFee = getShippingFee();
 
       let lines = [
         `Hola Pastelería Lo de Roxana! Quiero hacer un pedido:`,
         `• Nombre: ${nameVal}`,
         `• Fecha: ${dateVal}`,
         `• Turno: ${selectedShift}`,
-        ``,
-        `Detalle:`
+        `• Modalidad: ${selectedDelivery.label} (${shippingFee > 0 ? formatARS(shippingFee) : "$0"})`
       ];
+
+      if (selectedDelivery.needsAddress && addressVal) {
+        lines.push(`• Dirección: ${addressVal}`);
+      }
+
+      lines.push(``, `Detalle:`);
 
       cart.forEach((item) => {
         const priceStr = item.unitPrice != null ? formatARS(item.unitPrice * item.qty) : "A consultar";
         lines.push(`- ${item.qty}x ${item.name} (${priceStr})`);
       });
 
-      lines.push(``, `Total estimado: ${formatARS(getCartTotal())}`);
+      lines.push(
+        ``,
+        `Subtotal productos: ${formatARS(getProductsSubtotal())}`,
+        `Envío: ${shippingFee > 0 ? formatARS(shippingFee) : "$0"}`,
+        `Total estimado: ${formatARS(getCartTotal())}`
+      );
       if (notesVal) lines.push(`Notas: ${notesVal}`);
 
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
@@ -1126,7 +1285,7 @@
 
     initMinDate();
     renderMenu();
-    renderCartBar();
+    updateTotalsUI();
   </script>
 </body>
 </html>
